@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой 🌹</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Цветы анимация -->
+    <div class="flower">🌸</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌷</div>
+    <div class="flower">💐</div>
+    <div class="flower">🌹</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🥀</div>
+    <div class="flower">🌼</div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>Для моей принцессы <span class="heart">❤️</span></h1>
+            <p>Каждый миг с тобой — это самое ценное, что у меня есть</p>
+        </header>
+
+        <!-- Счетчик дней -->
+        <div class="days-counter">
+            <h2>Наше прекрасное время вместе:</h2>
+            <div class="days-number" id="daysCounter">0</div>
+            <p class="days-text">дней счастливой любви</p>
+            <p><small id="startDateText">С 21.12.2025 по сегодняшний день</small></p>
+        </div>
+
+        <!-- Основное содержание -->
+        <main class="main-content">
+            <div class="message-box">
+                <h2><i class="fas fa-heart" style="color:#ff6b93;"></i> Мое самое дорогое сокровище,</h2>
+                <p style="font-size: 1.2em; line-height: 1.8; margin: 25px 0;">
+                    Ты — самое прекрасное, что случилось со мной. С тобой каждый день становится особенным,
+                    каждый момент наполнен светом и теплом твоей любви. Этот сайт я создал для тебя,
+                    чтобы ты знала, как сильно я тебя люблю и ценю каждое мгновение, проведенное вместе.
+                </p>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <a href="envelopes.html" class="view-envelopes-btn">
+                        <i class="fas fa-envelope"></i> Открыть конверты с комплиментами
+                    </a>
+                </div>
+            </div>
+
+            <!-- Мини-галерея с реальными фото -->
+            <div class="mini-gallery">
+                <h3 style="text-align: center; margin: 40px 0 20px; color: #8a2a4f;">
+                    <i class="fas fa-images"></i> Моя самая красивая
+                </h3>
+                <div id="miniGallery" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;"></div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>
+                <span class="heart">❤️</span>
+                Создано с бесконечной любовью
+                <span class="heart">❤️</span>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Ты делаешь мой мир совершенным
+            </p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для фото -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePhotoModal()">&times;</span>
+            <h2 id="modalPhotoTitle" style="color: #ff6b93;"></h2>
+            <img id="modalPhotoImg" class="modal-photo" src="" alt=""
+                 style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 15px;">
+            <div style="margin: 20px 0;">
+                <button onclick="closePhotoModal()" style="padding: 10px 30px; background: #ffafcc; color: white; border: none; border-radius: 25px; cursor: pointer;">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const photos = [
+            { id: 1, filename: 'photo1.jpg', title: 'Моя красавица #1' },
+            { id: 2, filename: 'photo2.jpg', title: 'Моя красавица #2' },
+            { id: 3, filename: 'photo3.jpg', title: 'Моя красавица #3' },
+            { id: 4, filename: 'photo4.jpg', title: 'Моя красавица #4' },
+            { id: 5, filename: 'photo5.jpg', title: 'Моя красавица #5' }
+        ];
+
+        const miniGallery = document.getElementById('miniGallery');
+        if (miniGallery) {
+            photos.slice(0, 3).forEach(photo => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'photo-container';
+                wrapper.style.textAlign = 'center';
+                wrapper.innerHTML = `
+                    <img src="images/${photo.filename}" alt="${photo.title}" class="photo-mini-real"
+                         onclick="openPhotoModal('images/${photo.filename}', '${photo.title}')"
+                         style="cursor: pointer;">
+                    <p style="margin-top: 10px; color: #8a2a4f; font-style: italic;">${photo.title}</p>
+                `;
+                miniGallery.appendChild(wrapper);
+            });
+        }
+    </script>
+
+    <script src="js/audio-player.js"></script>
+    <script src="js/music-fix.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        function openPhotoModal(src, title) {
+            const modal = document.getElementById('photoModal');
+            const img = document.getElementById('modalPhotoImg');
+            const titleEl = document.getElementById('modalPhotoTitle');
+
+            img.src = src;
+            titleEl.textContent = title;
+            modal.style.display = 'flex';
+
+            const modalContent = modal.querySelector('.modal-content');
+            modalContent.style.animation = 'none';
+            setTimeout(() => {
+                modalContent.style.animation = 'modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            }, 10);
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photoModal');
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('photoModal');
+            if (event.target == modal) {
+                closePhotoModal();
+            }
+        };
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closePhotoModal();
+            }
+        });
+
+        document.addEventListener('click', function() {
+            if (window.audioPlayer && !window.audioPlayer.isPlaying) {
+                window.audioPlayer.play();
+            }
+        });
+
+        setTimeout(() => {
+            if (window.audioPlayer && !window.audioPlayer.isPlaying) {
+                window.audioPlayer.play();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

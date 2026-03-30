@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конверты с комплиментами 💌</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Цветы анимация -->
+    <div class="flower">🌸</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌷</div>
+    <div class="flower">💐</div>
+    <div class="flower">🌹</div>
+
+    <!-- Кнопка назад -->
+    <a href="index.html" style="position: fixed; top: 20px; left: 20px; background: #ffafcc; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; z-index: 100; box-shadow: 0 3px 10px rgba(255, 107, 153, 0.3);">
+        <i class="fas fa-arrow-left"></i> На главную
+    </a>
+
+    <div class="container" style="margin-top: 60px;">
+        <header class="header">
+            <h1>Конверты с комплиментами 💌</h1>
+            <p>Нажми на конверт, чтобы открыть сюрприз!</p>
+        </header>
+
+        <!-- Конверты -->
+        <section class="envelopes-section">
+            <div class="envelopes-container" id="envelopesContainer"></div>
+        </section>
+
+        <!-- Статистика открытых конвертов -->
+        <div id="envelopesStats" style="text-align: center; margin: 30px 0; padding: 15px; background: rgba(255, 255, 255, 0.7); border-radius: 15px; display: none;">
+            <p style="color: #8a2a4f;">
+                Открыто конвертов: <span id="openedCount">0</span> из <span id="totalCount">0</span>
+            </p>
+            <div style="margin-top: 10px;">
+                <button onclick="openAllEnvelopes()" style="padding: 8px 20px; background: #ffafcc; color: white; border: none; border-radius: 20px; cursor: pointer; margin-right: 10px;">
+                    Открыть все
+                </button>
+                <button onclick="resetEnvelopes()" style="padding: 8px 20px; background: #ff6b93; color: white; border: none; border-radius: 20px; cursor: pointer;">
+                    Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- Инструкция -->
+        <div style="text-align: center; margin: 50px 0; padding: 20px; background: rgba(255, 255, 255, 0.7); border-radius: 15px;">
+            <h3 style="color: #8a2a4f; margin-bottom: 15px;">
+                <i class="fas fa-star"></i> Как это работает:
+            </h3>
+            <p style="color: #8a2a4f; line-height: 1.6;">
+                1. Нажми на любой конверт 🌸<br>
+                2. Увидишь фотографию моей красавицы 📸<br>
+                3. Прочитай искренний комплимент 💝<br>
+                4. Открой все конверты — их 5!
+            </p>
+        </div>
+    </div>
+
+    <!-- Модальное окно для конверта -->
+    <div class="modal" id="envelopeModal">
+        <div class="modal-content" id="modalContent">
+            <span class="close-modal" onclick="closeEnvelopeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: #ff6b93;">Открытка для тебя</h2>
+
+            <div id="modalPhotoContainer" style="margin: 20px 0;">
+                <img id="modalPhoto" class="photo-real" src="" alt="Фотография"
+                     style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 15px;">
+            </div>
+
+            <p class="compliment" id="modalComplimentText">Загрузка комплимента...</p>
+
+            <div style="margin: 20px 0;">
+                <button onclick="closeEnvelopeModal()" style="padding: 12px 40px; background: linear-gradient(45deg, #ff6b93, #ff9ebb); color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1em;">
+                    <i class="fas fa-heart"></i> Спасибо, люблю!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelopesData = {
+            1: {
+                id: 1,
+                title: 'Твоя улыбка',
+                compliment: 'Твоя улыбка — как первый луч солнца после долгой ночи. Она освещает всё вокруг и наполняет мое сердце теплом. Когда ты улыбаешься, весь мир становится прекраснее!',
+                photo: 'images/photo1.jpg',
+                photoTitle: 'Моя красавица #1',
+                color: '#ffafcc'
+            },
+            2: {
+                id: 2,
+                title: 'Твои глаза',
+                compliment: 'В твоих глазах — целая вселенная. Я могу смотреть в них вечность и каждый раз находить что-то новое, что-то прекрасное. Они как две звезды, освещающие мой путь.',
+                photo: 'images/photo2.jpg',
+                photoTitle: 'Моя красавица #2',
+                color: '#ffc8dd'
+            },
+            3: {
+                id: 3,
+                title: 'Твой смех',
+                compliment: 'Твой смех — самая красивая музыка, которую я когда-либо слышал. Он звучит как перезвон колокольчиков, чистый и искренний. Смех, от которого хочется жить и радоваться каждому мгновению.',
+                photo: 'images/photo3.jpg',
+                photoTitle: 'Моя красавица #3',
+                color: '#cdb4db'
+            },
+            4: {
+                id: 4,
+                title: 'Твоя доброта',
+                compliment: 'Твое сердце — самый драгоценный клад. Ты даришь доброту и заботу всем вокруг, не требуя ничего взамен. Твоя душа — как весенний сад, где всегда цветут цветы любви и сострадания.',
+                photo: 'images/photo4.jpg',
+                photoTitle: 'Моя красавица #4',
+                color: '#bde0fe'
+            },
+            5: {
+                id: 5,
+                title: 'Твоя нежность',
+                compliment: 'Твоя нежность — как шепот летнего ветерка, как прикосновение лепестка розы. Она исцеляет, успокаивает и дарит ощущение полного счастья. Ты — сама нежность воплоти.',
+                photo: 'images/photo5.jpg',
+                photoTitle: 'Моя красавица #5',
+                color: '#a2d2ff'
+            }
+        };
+
+        const envelopesContainer = document.getElementById('envelopesContainer');
+        if (envelopesContainer) {
+            Object.values(envelopesData).forEach(envelope => {
+                const envelopeEl = document.createElement('div');
+                envelopeEl.className = 'envelope';
+                envelopeEl.id = `envelope-${envelope.id}`;
+                envelopeEl.style.background = `linear-gradient(135deg, ${envelope.color}, #ffc8dd)`;
+                envelopeEl.onclick = () => openEnvelope(envelope.id);
+                envelopeEl.innerHTML = `
+                    <div class="envelope-title">${envelope.title}</div>
+                    <div style="margin-top: 15px; font-size: 0.9em; color: white; opacity: 0.8;">
+                        Нажми, чтобы открыть
+                    </div>
+                `;
+                envelopesContainer.appendChild(envelopeEl);
+            });
+        }
+
+        let openedEnvelopes = JSON.parse(localStorage.getItem('openedEnvelopes') || '[]');
+
+        function updateStats() {
+            const statsEl = document.getElementById('envelopesStats');
+            const countEl = document.getElementById('openedCount');
+            const totalEl = document.getElementById('totalCount');
+            totalEl.textContent = Object.keys(envelopesData).length;
+
+            if (openedEnvelopes.length > 0) {
+                statsEl.style.display = 'block';
+                countEl.textContent = openedEnvelopes.length;
+
+                openedEnvelopes.forEach(id => {
+                    const envelopeEl = document.getElementById(`envelope-${id}`);
+                    if (envelopeEl && !envelopeEl.classList.contains('opened')) {
+                        envelopeEl.classList.add('opened');
+                        envelopeEl.innerHTML = '💖<br>' + envelopeEl.innerHTML;
+                    }
+                });
+            } else {
+                statsEl.style.display = 'none';
+            }
+        }
+
+        function openEnvelope(id) {
+            const envelope = envelopesData[id];
+            if (!envelope) return;
+
+            const modal = document.getElementById('envelopeModal');
+            const modalContent = document.getElementById('modalContent');
+            const title = document.getElementById('modalTitle');
+            const photo = document.getElementById('modalPhoto');
+            const complimentText = document.getElementById('modalComplimentText');
+
+            const envelopeEl = document.getElementById(`envelope-${id}`);
+            if (envelopeEl) {
+                envelopeEl.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    envelopeEl.style.transform = 'scale(1)';
+                }, 200);
+            }
+
+            title.textContent = envelope.title;
+            photo.src = envelope.photo;
+            photo.alt = envelope.photoTitle;
+            complimentText.textContent = envelope.compliment;
+
+            modal.style.display = 'flex';
+            modalContent.style.animation = 'none';
+            setTimeout(() => {
+                modalContent.style.animation = 'modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            }, 10);
+
+            if (!openedEnvelopes.includes(id)) {
+                openedEnvelopes.push(id);
+                localStorage.setItem('openedEnvelopes', JSON.stringify(openedEnvelopes));
+                updateStats();
+            }
+
+            playOpenSound();
+        }
+
+        function openAllEnvelopes() {
+            Object.keys(envelopesData).forEach(id => {
+                if (!openedEnvelopes.includes(parseInt(id))) {
+                    openedEnvelopes.push(parseInt(id));
+                }
+            });
+            localStorage.setItem('openedEnvelopes', JSON.stringify(openedEnvelopes));
+            updateStats();
+            alert('Все конверты открыты! Обнови страницу, чтобы увидеть изменения.');
+        }
+
+        function resetEnvelopes() {
+            openedEnvelopes = [];
+            localStorage.setItem('openedEnvelopes', JSON.stringify(openedEnvelopes));
+            location.reload();
+        }
+
+        function closeEnvelopeModal() {
+            const modal = document.getElementById('envelopeModal');
+            modal.style.display = 'none';
+        }
+
+        updateStats();
+    </script>
+
+    <script src="js/audio-player.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

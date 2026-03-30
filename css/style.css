@@ -1,0 +1,324 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe6e9 0%, #ffd6e7 100%);
+    min-height: 100vh;
+    color: #8a2a4f;
+    overflow-x: hidden;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Шапка */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(45deg, #ffafcc, #ffc8dd);
+    border-radius: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(255, 107, 153, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: slideInDown 0.8s ease-out;
+}
+
+.header h1 {
+    font-size: 3em;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(138, 42, 79, 0.4);
+    margin-bottom: 15px;
+}
+
+.header p {
+    font-size: 1.3em;
+    color: white;
+    opacity: 0.9;
+}
+
+/* Счетчик дней */
+.days-counter {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 30px auto;
+    max-width: 500px;
+    box-shadow: 0 5px 20px rgba(255, 107, 153, 0.2);
+    border: 3px solid #ffafcc;
+    animation: pulse 2s infinite, fadeInUp 1s ease-out 0.3s both;
+}
+
+.days-number {
+    font-size: 4em;
+    color: #ff6b93;
+    font-weight: bold;
+    text-shadow: 3px 3px 0 #ffd6e7;
+    margin: 10px 0;
+}
+
+.days-text {
+    font-size: 1.2em;
+    color: #8a2a4f;
+}
+
+/* Конверты */
+.envelopes-section {
+    margin: 50px 0;
+    text-align: center;
+    animation: fadeIn 1s ease-out 0.5s both;
+}
+
+.envelopes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.envelope {
+    background: linear-gradient(135deg, #ffafcc, #ffc8dd);
+    border-radius: 15px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ff9ebb;
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+.envelope:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 107, 153, 0.4);
+}
+
+.envelope::before {
+    content: '✉️';
+    font-size: 3em;
+    margin-bottom: 15px;
+    opacity: 0.8;
+    display: block;
+}
+
+.envelope-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(138, 42, 79, 0.5);
+}
+
+/* Аудио плеер */
+.audio-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 175, 204, 0.95);
+    padding: 10px 15px;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(255, 107, 153, 0.4);
+    backdrop-filter: blur(5px);
+    animation: slideInUp 0.5s ease-out 1s both;
+    border: 2px solid white;
+}
+
+.audio-control {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.audio-control:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.volume-control {
+    width: 80px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.volume-slider {
+    width: 70%;
+    height: 100%;
+    background: white;
+    transition: width 0.2s;
+}
+
+/* Цветы анимация */
+.flower {
+    position: fixed;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    font-size: 24px;
+    animation: floatFlower 20s linear infinite;
+}
+
+.flower:nth-child(1) { animation-delay: 0s; left: 5%; }
+.flower:nth-child(2) { animation-delay: 2s; left: 15%; }
+.flower:nth-child(3) { animation-delay: 4s; left: 25%; }
+.flower:nth-child(4) { animation-delay: 6s; left: 35%; }
+.flower:nth-child(5) { animation-delay: 8s; left: 45%; }
+.flower:nth-child(6) { animation-delay: 10s; left: 55%; }
+.flower:nth-child(7) { animation-delay: 12s; left: 65%; }
+.flower:nth-child(8) { animation-delay: 14s; left: 75%; }
+.flower:nth-child(9) { animation-delay: 16s; left: 85%; }
+
+/* Галерея */
+.mini-gallery .photo-mini-real,
+.modal-photo,
+.photo-real {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(255, 107, 153, 0.25);
+}
+
+/* Модалки */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    margin: auto;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #ff6b93;
+}
+
+/* Кнопки */
+.view-envelopes-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #ff6b93, #ff9ebb);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    box-shadow: 0 8px 20px rgba(255, 107, 153, 0.3);
+    transition: all 0.3s ease;
+}
+
+.view-envelopes-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 107, 153, 0.4);
+}
+
+/* Футер */
+.footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: #8a2a4f;
+}
+
+.heart {
+    color: #ff6b93;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+@keyframes floatFlower {
+    0% { top: 110%; opacity: 0; }
+    10% { opacity: 0.6; }
+    50% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { top: -10%; opacity: 0; }
+}
+
+@keyframes modalSlideIn {
+    from { transform: translateY(30px) scale(0.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .header h1 { font-size: 2.2em; }
+    .days-number { font-size: 3em; }
+    .envelopes-container { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .audio-player { right: 10px; bottom: 10px; }
+}
